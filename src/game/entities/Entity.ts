@@ -13,6 +13,10 @@ export abstract class Entity {
   worldY = 0;
   speed = 0;
   direction: Direction = "down";
+  name = "";
+  collision = false;
+  drawOffsetX = -8 * scale;
+  drawOffsetY = tileSize - 28 * scale;
 
   maxLife = 0;
   life = 0;
@@ -135,8 +139,8 @@ export abstract class Entity {
       if (image) {
         ctx.drawImage(
           image,
-          screenX - 8 * scale,
-          screenY + tileSize - 28 * scale,
+          screenX + this.drawOffsetX,
+          screenY + this.drawOffsetY,
         );
       }
     }
